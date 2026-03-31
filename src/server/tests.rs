@@ -902,6 +902,7 @@ impl TestFixture<FakeXConnection> {
             super::WmHints {
                 window_group: None,
                 accepts_input,
+                urgent: false,
             },
         );
         if take_focus {
@@ -1402,6 +1403,7 @@ fn window_group_properties() {
         super::WmHints {
             window_group: Some(prop_win),
             accepts_input: false,
+            urgent: false,
         },
     );
     f.satellite.map_window(win);

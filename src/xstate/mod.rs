@@ -980,6 +980,7 @@ bitflags! {
     pub struct WmHintsFlags: u32 {
         const Input = 1;
         const WindowGroup = 64;
+        const UrgencyHint = 256;
     }
 }
 
@@ -1022,6 +1023,7 @@ impl From<&[u32]> for WmNormalHints {
 pub struct WmHints {
     pub window_group: Option<x::Window>,
     pub accepts_input: bool,
+    pub urgent: bool,
 }
 
 impl From<&[u32]> for WmHints {
@@ -1038,6 +1040,9 @@ impl From<&[u32]> for WmHints {
         ret.accepts_input = true;
         if flags.contains(WmHintsFlags::Input) && value[1] == 0 {
             ret.accepts_input = false;
+        }
+        if flags.contains(WmHintsFlags::UrgencyHint) {
+            ret.urgent = true;
         }
 
         ret
